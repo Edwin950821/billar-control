@@ -1,0 +1,11 @@
+# Carpetas generadas por la compilacion (no se suben)
+bin/
+obj/
+
+# Archivos de configuracion local de Visual Studio
+.vs/
+*.user
+*.suo
+
+# Archivos de secrets o configuracion local sensible
+appsettings.Local.json

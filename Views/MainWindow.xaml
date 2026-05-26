@@ -1,0 +1,65 @@
+<Window x:Class="MonasteryBillarVB.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Monastery Club - Billar"
+        Height="800" Width="1280"
+        MinHeight="600" MinWidth="800"
+        Background="#0A0A0A"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#0A0A0A"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#1A1A1A"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="#22C55E"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#EF4444"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A1A1AA"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Barra superior -->
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" Padding="20,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Monastery" FontSize="20" FontWeight="Bold"
+                               Foreground="{StaticResource AccentBrush}"/>
+                    <TextBlock Text=" Club - Billar" FontSize="20"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" x:Name="TxtFecha" VerticalAlignment="Center"
+                           Foreground="{StaticResource TextSecondaryBrush}" FontSize="14"/>
+            </Grid>
+        </Border>
+
+        <!-- Contenido principal -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Boton agregar mesa -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                <Button x:Name="BtnAgregarMesa" Content="+ Nueva Mesa"
+                        Background="{StaticResource AccentBrush}"
+                        Foreground="White" FontWeight="Bold"
+                        Padding="16,8" BorderThickness="0"
+                        Cursor="Hand" Click="BtnAgregarMesa_Click"/>
+            </StackPanel>
+
+            <!-- Grid de mesas -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <WrapPanel x:Name="PanelMesas" Orientation="Horizontal"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
